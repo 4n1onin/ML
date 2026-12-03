@@ -245,6 +245,8 @@ Le scaling est ajusté sur le train uniquement, puis appliqué au test, pour év
 
 - **Régression logistique** : modèle linéaire simple, utilisé comme baseline.
 - **K plus proches voisins (KNN)** : la probabilité de défaut d'un client est la part de défauts parmi ses *k* voisins les plus proches dans le train. Même prétraitement que la LR (indispensable : le KNN repose sur des distances). Code : partie 2 de [`data/credit_risk_logistic_regression.ipynb`](data/credit_risk_logistic_regression.ipynb).
+- **Random Forest (RF)** : modèle d'ensemble combinant plusieurs arbres de décision, permettant de capturer des relations non linéaires et des interactions entre variables. Comparé à la régression logistique pour évaluer son apport prédictif. Code : [`Notebook/credit_risk_random_forest.ipynb`](https://github.com/4n1onin/ML/blob/main/Notebook/credit_risk_random_forest.ipynb).
+
 
 **(rajoutez vos modèles ici également.)**
 
@@ -289,6 +291,21 @@ L'accuracy n'est pas utilisée : prédire toujours « pas de défaut » donne 78
 - Précision : 0,489
 - Qualité des probabilités (méthodes du papier de Yeh & Lien) : area ratio 0,532 ; régression *Sorting Smoothing Method* B = 0,959, A = 0,006, R² = 0,947 ; Brier 0,137. Les PD du KNN sont réalistes, contrairement à celles de la LR `balanced`, qui les surestime (PD moyenne 0,44 pour un taux réel de 0,22)
 - Contribution des variables (on retire la variable, on ré-entraîne et on mesure la baisse d'AUC en validation croisée) : les retards de paiement dominent (baisse de 0,13 si on les retire tous), puis le niveau de dette (0,05). Prises une à une, `PAY_1` et `UTIL_MEAN` apportent le plus d'information propre
+
+### Random Forest
+
+### Random Forest (RF)
+
+**Modèle optimisé** par `RandomizedSearchCV` sur le train : 200 arbres, profondeur maximale de 15, minimum de 10 observations par feuille, `max_features="sqrt"` et `class_weight="balanced"`. Meilleure AUC moyenne en validation croisée : 0,785 (8 configurations testées).
+**Seuil de décision** : 0,53, choisi pour maximiser le F1-score sur les prédictions *out-of-fold* du train.
+**AUC test** : 0,775
+**F1-score** : 0,533
+**Recall** : 0,534 (708 défauts détectés sur 1 326)
+**Précision** : 0,531
+**Matrice de confusion** : 625 fausses alertes et 618 défauts manqués, contre respectivement 678 et 610 pour la régression logistique.
+**Qualité des probabilités** : Brier Score de 0,1612 contre 0,1907 pour la LR. Les probabilités de défaut sont globalement plus précises, mais restent imparfaitement calibrées et tendent à surestimer le risque.
+**Interprétabilité** : Feature Importance et SHAP identifient les retards de paiement (`MAX_DELAY`, `N_MONTHS_LATE`, `PAY_1`) comme principaux facteurs prédictifs. Les variables issues du feature engineering (`MAX_DELAY`, `N_MONTHS_LATE`, `UTIL_MEAN`) figurent parmi les plus importantes.
+**Comparaison avec la baseline** : RF améliore légèrement l'AUC (+0,014) et le F1-score (+0,007) par rapport à la LR. Il produit 53 fausses alertes en moins, mais manque 8 défauts supplémentaires. Sans connaître le coût relatif des erreurs, il n'est pas possible de déterminer quel modèle minimise les pertes financières.
 
 
 
