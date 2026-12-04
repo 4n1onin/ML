@@ -305,6 +305,18 @@ L'accuracy n'est pas utilisée : prédire toujours « pas de défaut » donne 78
 - **Interprétabilité** : Feature Importance et SHAP identifient les retards de paiement (`MAX_DELAY`, `N_MONTHS_LATE`, `PAY_1`) comme principaux facteurs prédictifs. Les variables issues du feature engineering (`MAX_DELAY`, `N_MONTHS_LATE`, `UTIL_MEAN`) figurent parmi les plus importantes.
 - **Comparaison avec la baseline** : RF améliore légèrement l'AUC (+0,014) et le F1-score (+0,007) par rapport à la LR. Il produit 53 fausses alertes en moins, mais manque 8 défauts supplémentaires. Sans connaître le coût relatif des erreurs, il n'est pas possible de déterminer quel modèle minimise les pertes financières.
 
+### Réseau de neurones (MLP)
+
+- **Modèle retenu** : une couche cachée de 32 neurones, avec les quatre variables construites et une régularisation L2 (`alpha=0.1`). Cinq architectures ont été comparées avec et sans ces variables sur les mêmes cinq plis. AUC moyenne en validation croisée après réglage de la régularisation : 0,781.
+- **Seuil de décision** : 0,28, choisi pour maximiser le F1-score sur les prédictions *out-of-fold* du train. Le MLP conserve la proportion d’origine des classes à l’entraînement.
+- **AUC test** : 0,770
+- **F1-score** : 0,521
+- **Recall** : 0,523 (694 défauts détectés sur 1 326)
+- **Précision** : 0,519
+- **Matrice de confusion** : 643 fausses alertes et 632 défauts manqués, contre respectivement 678 et 610 pour la régression logistique pondérée.
+- **Qualité des probabilités** : score de Brier de 0,1382 et log-loss de 0,4381, contre 0,1907 et 0,5734 pour la régression logistique pondérée. La courbe de calibration du MLP est plus proche de la diagonale.
+- **Contribution des variables** : les retards de paiement sont la famille la plus informative. Retirer les six statuts mensuels (`PAY_1` à `PAY_6`), `N_MONTHS_LATE` et `MAX_DELAY` fait baisser l’AUC moyenne de 0,054 en validation croisée.
+- **Comparaison avec la baseline** : le MLP améliore légèrement l’AUC (+0,009), mais son F1-score est légèrement inférieur (−0,005). À leurs seuils respectifs, il produit 35 fausses alertes de moins et manque 22 défauts de plus. À nombre d’alertes égal (1 199), il détecte 652 défauts contre 647 pour la régression logistique pondérée.
 
 
 
