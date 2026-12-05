@@ -17,7 +17,7 @@
 
 - **Course Name:** Introduction to machine learning
 - **Instructor:** Nicolas De Roux & Mohamed EL FAKIR
-- **Submission Date:** 6 Décembre
+- **Submission Date:** 6 Décembre 2026
 
 ---
 
