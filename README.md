@@ -371,21 +371,6 @@ Dans le dossier `docs`, vous pourrez consulter le papier de recherche à l'origi
 
 Enfin, un condensé de nos travaux est présenté dans le fichier README que vous lisez actuellement.
 
-```
-ML/
-├── README.md                     présentation du projet (ce fichier)
-├── PROJECT_GUIDELINES.md         consignes du projet
-├── Notebook/
-│   └── credit_risk_modeling.ipynb    tout le code : traitement des données (partie 1) et les 4 modèles (partie 2)
-├── data/
-│   ├── default of credit card clients.xls    données UCI d'origine
-│   └── requirements.txt          bibliothèques Python et versions utilisées
-└── docs/
-    ├── The comparisons of data mining techniques … .pdf    article de Yeh & Lien (2009)
-    └── presentation_example.ppt  exemple de présentation
-```
-
----
 
 # 9. Installation
 
@@ -409,4 +394,4 @@ jupyter notebook Notebook/credit_risk_modeling.ipynb
 
 - Le notebook lit les données dans `data/` avec un chemin relatif (`../data/...`) : il doit être lancé depuis le dossier `Notebook/`, ce que Jupyter fait par défaut.
 - L'exécution complète prend environ 20 minutes selon l'ordinateur. Les étapes les plus longues sont la sélection des variables du KNN et les recherches d'hyperparamètres du random forest et du MLP.
-- Les résultats du random forest changent selon la version de scikit-learn : il faut utiliser les versions indiquées pour retrouver exactement les chiffres du notebook.
+- Les résultats du random forest changent selon la version de scikit-learn.
