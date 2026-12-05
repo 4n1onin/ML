@@ -17,7 +17,7 @@
 
 - **Course Name:** Introduction to machine learning
 - **Instructor:** Nicolas De Roux & Mohamed EL FAKIR
-- **Submission Date:** [Insert date]
+- **Submission Date:** 6 Décembre
 
 ---
 
@@ -371,6 +371,7 @@ Dans le dossier `docs`, vous pourrez consulter le papier de recherche à l'origi
 
 Enfin, un condensé de nos travaux est présenté dans le fichier README que vous lisez actuellement.
 
+---
 
 # 9. Installation
 
