@@ -6,7 +6,7 @@
 # 1. Project Information
 
 - **Project Title:** Credit risk modeling
-- **Group Name:** FMGR x GFF
+- **Group Name:** FMGR x MAGISTÈRE
 - **Group Members:**  
   - Student 1 – Lino Lucas
   - Student 2 – Quentin Abherve Gueguen  
