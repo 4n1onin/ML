@@ -16,7 +16,7 @@
   - Student 6 – Antonin Lozach
 
 - **Course Name:** Introduction to machine learning
-- **Instructor:** Nicolas De Roux & Mohamed EL FAKIR
+- **Instructor:** Nicolas de Roux & Mohamed EL FAKIR
 - **Submission Date:** 6 Décembre 2026
 
 ---
